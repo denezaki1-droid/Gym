@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signed() { return request.auth != null; }
+    function prof() { return get(/databases/$(db)/documents/users/$(request.auth.uid)).data; }
+    function inGym(g) { return signed() && exists(/databases/$(db)/documents/users/$(request.auth.uid)) && prof().gymId == g; }
+    function isOwner(g) { return inGym(g) && prof().role == 'owner'; }
+
+    match /users/{uid} {
+      allow read: if signed() && request.auth.uid == uid;
+      allow create: if signed() && request.auth.uid == uid
+        && request.resource.data.role == 'owner' && request.resource.data.gymId == uid;
+    }
+    match /gyms/{g} {
+      allow create: if signed() && request.auth.uid == g;
+      allow read: if inGym(g);
+      allow update: if isOwner(g);
+      match /{col}/{doc} {
+        allow read, create, update: if inGym(g);
+        allow delete: if isOwner(g);
+      }
+    }
+  }
+}
