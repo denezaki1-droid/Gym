@@ -1,11 +1,10 @@
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyDap2QiUQ3D9-K9umDpOOvVaC0tDhx2hac",
-  authDomain: "gymtrack-212b6.firebaseapp.com",
-  databaseURL: "https://gymtrack-212b6-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "gymtrack-212b6",
-  storageBucket: "gymtrack-212b6.firebasestorage.app",
-  messagingSenderId: "609781816938",
-  appId: "1:609781816938:web:642902c980deb22371b413",
-  measurementId: "G-RWEZKEW6JL"
+  apiKey: "AIzaSyB_qQUZGra3cOPhbaAmfSiphxzaYaTqI-E",
+  authDomain: "gymt-af833.firebaseapp.com",
+  projectId: "gymt-af833",
+  storageBucket: "gymt-af833.firebasestorage.app",
+  messagingSenderId: "631613305715",
+  appId: "1:631613305715:web:22c40b825c2bbd44decb06",
+  measurementId: "G-9FENSTZBM4"
 };
