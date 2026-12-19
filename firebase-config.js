@@ -6,4 +6,5 @@ window.FIREBASE_CONFIG = {
   storageBucket: "gymtrack-212b6.firebasestorage.app",
   messagingSenderId: "609781816938",
   appId: "1:609781816938:web:642902c980deb22371b413",
+  measurementId: "G-RWEZKEW6JL
 };
